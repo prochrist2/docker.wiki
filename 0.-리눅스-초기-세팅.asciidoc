@@ -1,17 +1,17 @@
-1. selinux off
+.selinux off
 sestatus
 setenforce 0
 vi /etc/sysconfig/selinux
   SELINUX=disabled
 
-2. systemctl stop firewalld
+.systemctl stop firewalld
    systemctl stop NetworkManager
    systemctl disable firewalld
    systemctl disable NetworkManager
 
-3. hostnamectl set-hostname controller
+.hostnamectl set-hostname controller
 
-4. vi /etc/sysconfig/network-scripts/ifcfg-ens33
+.vi /etc/sysconfig/network-scripts/ifcfg-ens33
 BOOTPROTO=none (dhpc를 none으로 변경)
 NAME=ens33
 IPADDR=172.25.0.10
@@ -30,11 +30,11 @@ ONBOOT=yes (no를 yes로 변경)
 systemctl restart network
 ping google.com
 
-5. vi /etc/hosts
+.vi /etc/hosts
 192.168.0.10	controller
 192.168.0.11	compute
 
-6. ntp 설치
+.ntp 설치
 yum install -y ntp
 vi /etc/ntp.conf
 
@@ -46,13 +46,13 @@ server kr.pool.ntp.org iburst
 systemctl restart ntpd
 systemctl enable ntpd
 
-7. yum update -y
+.yum update -y
 
 
 ========================================
 controller clon 복제 후 compute로 부팅
 
-1. vi /etc/sysconfig/network-scripts/ifcfg-ens33
+.vi /etc/sysconfig/network-scripts/ifcfg-ens33
 172.25.0.10 -> 172.25.0.11
 
   vi /etc/sysconfig/network-scripts/ifcfg-ens34
@@ -60,8 +60,8 @@ controller clon 복제 후 compute로 부팅
 
 systemctl restart network
 
-2. hostname
+.hostname
 hostnamectl set-hostname compute
 
 
-3. ping google.com
+.ping google.com
