@@ -1,0 +1,135 @@
+[controller] 172.25.0.10
+yum install -y docker
+
+[compute] 172.25.0.11
+curl -sSL get.docker.com | sh
+
+[compute/controller 모두 작업]
+systemctl status docker  (상태확인)
+systemctl restart docker (start)
+systemctl enable docker  (부팅 이후에 start)
+
+systemctl list-unit-files | grep docker
+ls -l /var/lib/docker
+docker --help
+docker version
+cat /etc/os-release
+docker run -it ubuntu /bin/bash
+
+root@bf3f56dca171:/# cat /etc/os-release
+NAME="Ubuntu"
+VERSION="18.04 LTS (Bionic Beaver)"
+ID=ubuntu
+ID_LIKE=debian
+PRETTY_NAME="Ubuntu 18.04 LTS"
+
+ctrl+p,q
+
+docker ps
+docker attach "container id"
+
+apt-get update
+apt-get intsall iputils-ping -y
+ping 8.8.8.8
+
+
+docker run -it centos /bin/bash
+cat /etc/os-release
+hostname -i
+ctrl + p,q
+docker images
+cd /var/lib/docker/containers
+ls -l
+cd XXXXx
+cat hostname
+cat hosts
+cat resolv.conf
+
+[controller]
+docker attach 4a992a1e91e9
+exit
+
+docker ps
+docker ps -a
+
+vish list / virsh list --all
+
+docker run -it --name mycentos centos /bin/bash
+docker stop mycentos
+docker start mycentos
+docker attach mycentos
+ping 8.8.8.8
+
+https://hub.docker.com/
+
+
+docker search centos
+docker search --filter=stars=10 centos
+
+docker search --filter=is-official=true centos
+
+docker pull docker.io/jdeathe/centos-ssh
+docker images
+docker ps
+
+docker run -it --name mycentosssh docker.io/jdeathe/centos-ssh /bin/bash
+
+docker rm -f "container id"
+docker rmi "repository명"
+
+docker run -it --name mycentos centos /bin/bash
+ctrl + p,q
+
+docker inspect "container id"     (json형식으로 컨테이너 정보를 보여준다) 
+virsh dumpxml "vm
+
+
+docker build -t prochrist2/centos:1.0 .   (image 생성)
+
+docker build -t 자신의계정/centos:1.0 .   
+
+
+-t : tag 이름
+docker images
+
+docker run --privileged -d -p 8080:80 --name webserver prochrist2/centos:1.0 init
+
+--privileged : container에게 systemctl (restart, enable)
+-d  : background detach   (프로세스 on유지)
+-p  : 포트포워딩 (host의 8080포트-> container 80)
+--name : 컨테이너 이름
+
+docker exec -it webserver /bin/bash
+
+[container]
+systemctl status httpd
+systemctl restart httpd
+
+
+
+
+[root@controller ~]# docker images
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+prochrist2/centos   1.0                 383eb97dacfb        2 hours ago         525 MB
+docker.io/ubuntu    latest              113a43faa138        9 days ago          81.2 MB
+docker.io/centos    latest              49f7960eb7e4        10 days ago         200 MB
+
+
+
+docker build -t prochrist2/centos:1.0 .   (image 생성)
+docker build -t 자신의계정/centos:1.0 . 
+
+
+docker run --privileged -d -p 8080:80 --name webserver prochrist2/centos:1.0 init
+docker exec -it webserver /bin/bash
+
+[container]
+systemctl status httpd
+systemctl restart httpd
+
+
+[root@controller ~]# docker login -u prochrist2             (로그인)
+[root@controller ~]# docker push prochrist2/centos:1.0      (push)
+
+
+
