@@ -131,5 +131,24 @@ systemctl restart httpd
 [root@controller ~]# docker login -u prochrist2             (로그인)
 [root@controller ~]# docker push prochrist2/centos:1.0      (push)
 
+docker network list
+docker network inspect bridge
 
+1. Virtual Network 생성
+1) backend
+docker network create --driver bridge --subnet=192.168.1.0/24 --ip-range=192.168.1.128/25  --gateway=192.168.1.5 --opt="com.docker.network.mtu"="1500" backend
 
+2) frontend
+docker network create --driver bridge --subnet=192.168.2.0/24 --ip-range=192.168.2.128/25  --gateway=192.168.2.5 --opt="com.docker.network.mtu"="1500" frontend
+
+2. Instance 생성
+1) backend
+docker run -d --name backend_server --net backend --ip=192.168.1.130 -p 8084:80  prochrist2/centos:1.0 init
+
+2) frontend
+docker run -d --name frontend_server --net frontend --ip=192.168.2.130 -p 8085:80  prochrist2/centos:1.0 init
+
+3. ping테스트
+1) backend instance 로 접속
+docker exec -it backend_server /bin/bash
+ping 192.168.2.130  (ping이 안되면 정상적으로 생성된 것임)
