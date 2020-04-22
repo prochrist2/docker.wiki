@@ -12,6 +12,8 @@ RUN yum -y install httpd && \
 
     yum -y install httpd-tools && \
 
+
+
     yum clean all
 
 WORKDIR /var/www/html
