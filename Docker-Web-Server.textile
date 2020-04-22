@@ -1,23 +1,7 @@
-[root@nova01 dockerimages]# cat Dockerfile 
-FROM prochrist/centos:7.4
-
-MAINTAINER jihwan.park@kt.com
-
-
-RUN yum -y install httpd && \
-
-    yum -y install httpd-tools && \
-
-    yum clean all
-
-WORKDIR /var/www/html
-ADD test.html /var/www/html
-EXPOSE 80
-
-
-CMD ["/usr/sbin/httpd","-D","FOREGROUND"]
 [root@nova01 dockerimages]# pwd
 /root/dockerimages
+
+
 [root@nova01 dockerimages]# cat Dockerfile 
 FROM prochrist/centos:7.4
 
@@ -36,6 +20,9 @@ EXPOSE 80
 
 
 CMD ["/usr/sbin/httpd","-D","FOREGROUND"]
+
+
+
 [root@nova01 dockerimages]# cat test.html
 test
 [root@nova01 dockerimages]# 
