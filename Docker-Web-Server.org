@@ -44,3 +44,14 @@ test
 
 
 [root@nova01 dockerimages]# 
+
+
+
+
+docker build --tag prochrist/webserver:0.1 .
+
+
+docker images
+
+
+docker run -d -p 8080:80 prochrist/webserver:0.1 -name web1
