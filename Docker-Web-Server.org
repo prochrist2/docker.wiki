@@ -48,10 +48,10 @@ test
 
 
 
-docker build --tag prochrist/webserver:0.1 .
+docker build --tag webserver:0.1 .
 
 
 docker images
 
 
-docker run -d -p 8080:80 prochrist/webserver:0.1 --name web1
+docker run -d -p 8080:80 webserver:0.1 --name web1
