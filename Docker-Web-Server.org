@@ -54,4 +54,4 @@ docker build --tag webserver:0.1 .
 docker images
 
 
-docker run -d -p 8080:80 webserver:0.1 --name web1
+docker run -d -p 8080:80 --name web1 webserver:0.1 
