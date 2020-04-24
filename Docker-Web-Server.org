@@ -7,7 +7,7 @@
 [root@nova01 dockerimages]# cat Dockerfile 
 
 
-FROM prochrist/centos:7.4
+FROM centos
 
 
 MAINTAINER jihwan.park@kt.com
@@ -54,4 +54,4 @@ docker build --tag prochrist/webserver:0.1 .
 docker images
 
 
-docker run -d -p 8080:80 prochrist/webserver:0.1 -name web1
+docker run -d -p 8080:80 prochrist/webserver:0.1 --name web1
